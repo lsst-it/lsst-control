@@ -11,7 +11,7 @@ mod 'duritong/sysctl', git: 'https://github.com/duritong/puppet-sysctl', ref: '8
 mod 'jcpunk/irqbalance', '2.0.3'
 mod 'jhoblitt/ipmi', '8.1.0'
 mod 'lsst/anaconda', '0.1.0'
-mod 'lsst/ccs_daq', '1.1.0'
+mod 'lsst/ccs_daq', '2.0.0'
 mod 'lsst/ccs_database', '4.1.1'
 mod 'lsst/ccs_hcu', '3.8.2'
 mod 'lsst/ccs_monit', '3.3.0'

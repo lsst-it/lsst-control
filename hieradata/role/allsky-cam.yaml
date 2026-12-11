@@ -3,9 +3,13 @@ classes:
   - "profile::core::common"
   - "profile::core::nfsclient"
   - "profile::pi::gphoto2"
+  - "profile::pi::libgphoto2"
+
+profile::pi::gphoto2::version: "2.5.32-1.el9"
+profile::pi::libgphoto2::version: "2.5.34-1.el9"
+
 packages:
   - "awscli2"
-  - "libgphoto2"
   - "usbutils"
 
 nfs::client_enabled: true

@@ -2,3 +2,5 @@
 ccs_monit::disks:
   /data:
     space: 99
+
+ccs_software::db_secrets: true

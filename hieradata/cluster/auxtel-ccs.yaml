@@ -80,6 +80,7 @@ ccs_software::installations:
   ats-software-45.0.0:
     aliases:
       - "puppet-45.0.0"
+ccs_software::payload_instrument: "ats"
 
 ## Used in lookups:
 ccs_site: "summit"

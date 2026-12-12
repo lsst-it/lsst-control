@@ -108,6 +108,7 @@ ccs_software::installations:
   lsstcam-software-45.0.0:
     aliases:
       - "puppet-45.0.0"
+ccs_software::payload_instrument: "camera"
 
 daq::daqsdk::purge: false
 

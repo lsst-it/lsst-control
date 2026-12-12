@@ -106,6 +106,7 @@ ccs_software::installations:
   comcam-software-45.0.0:
     aliases:
       - "puppet-45.0.0"
+ccs_software::payload_instrument: "comcam"
 
 daq::daqsdk::purge: false
 

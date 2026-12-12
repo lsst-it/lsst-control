@@ -13,3 +13,5 @@ ccs_software::kafka_auths:
   properties:
     - "%{alias('ccs_software::kafka_auths::base::user')}"
     - "%{alias('ccs_software::kafka_auths::base::pass')}"
+
+ccs_software::payloads: true

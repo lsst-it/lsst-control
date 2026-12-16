@@ -19,6 +19,8 @@ profile::ccs::monitoring::mrtg: true
 
 profile::ccs::tomcat::rest_url: "lsstcam-db02:3306/ccsdbprod"
 
+ccs_software::dbread_host: "lsstcam-db.cp.lsst.org"
+
 s3nd::instances:
   cp-lsstcam:
     image: "%{alias('s3nd_default_image_cp')}"

@@ -4,6 +4,8 @@ ccs_site: "base"
 ## base-teststand-alerts
 ccs_software::service_email: "base-teststand-alerts-aaaaojwlqmczgqmavrwyopux5a@rubin-obs.slack.com"
 
+ccs_software::dbread_host: "lsstcam-db.ls.lsst.org"
+
 ccs_software::installations:
   lsstcam-software-40.0.3:
     aliases:

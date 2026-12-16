@@ -1,4 +1,6 @@
 ---
+ccs_software::dbread_host: "auxtel-mcm.cp.lsst.org"
+
 s3nd::instances:
   cp-latiss:
     image: "%{alias('s3nd_default_image_cp')}"

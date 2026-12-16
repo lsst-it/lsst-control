@@ -9,7 +9,8 @@ nm::connections:
         interface-name: "enp34s0f0"
         master: "bond0"
         slave-type: "bond"
-      ethernet: {}
+      ethernet:
+        mtu: 9000
       ipv4:
         method: "disabled"
       ipv6:
@@ -38,6 +39,7 @@ nm::connections:
         interface-name: "bond0"
       ethernet:
         cloned-mac-address: "%{facts.networking.interfaces.enp34s0f0.mac}"
+        mtu: 9000
       bond:
         mode: "802.3ad"
         miimon: "100"

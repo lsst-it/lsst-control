@@ -9,7 +9,8 @@ nm::connections:
         interface-name: "bond0.1511"
         master: "br1511"
         slave-type: "bridge"
-      ethernet: {}
+      ethernet:
+        mtu: 1500
       vlan:
         flags: "1"
         id: "1511"
@@ -24,7 +25,8 @@ nm::connections:
         interface-name: "bond0.1701"
         master: "br1701"
         slave-type: "bridge"
-      ethernet: {}
+      ethernet:
+        mtu: 9000
       vlan:
         flags: "1"
         id: "1701"
@@ -37,7 +39,8 @@ nm::connections:
         uuid: "9ff96cd5-c159-4bbe-9609-512e9a56c2ba"
         type: "bridge"
         interface-name: "br1511"
-      ethernet: {}
+      ethernet:
+        mtu: 1500
       bridge:
         stp: "false"
       ipv4:
@@ -55,7 +58,8 @@ nm::connections:
         uuid: "fe16366d-2c48-40aa-a7ab-527e143fb831"
         type: "bridge"
         interface-name: "br1701"
-      ethernet: {}
+      ethernet:
+        mtu: 9000
       bridge:
         stp: "false"
       ipv4:

@@ -1,2 +1,3 @@
 ---
 ccs_software::db_secrets: true
+ccs_software::dbread_secrets: true

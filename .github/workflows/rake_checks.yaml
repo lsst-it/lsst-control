@@ -21,9 +21,24 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Install OpenSSL dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openssl libssl-dev
+
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: 3.2.11
+
       - run: bundle install
+
+      - name: Verify OpenSSL and Puppet
+        run: |
+          ruby --version
+          bundle exec ruby -ropenssl -e 'puts OpenSSL::VERSION'
+          bundle exec ruby -ropenssl -e 'puts OpenSSL::OPENSSL_VERSION'
+          bundle exec ruby -ropenssl -e 'puts OpenSSL::SSL::SSLContext::DEFAULT_PARAMS.frozen?'
+          bundle exec ruby -e 'require "puppet"; puts Puppet.version'
+
       - name: run rake checks
-        run: bundle exec rake
+        run: bundle exec rake --trace

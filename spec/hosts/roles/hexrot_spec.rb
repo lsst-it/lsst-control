@@ -47,7 +47,7 @@ describe "#{role} role" do
               ensure: 'present',
               provider: 'git',
               source: 'https://github.com/lsst-ts/ts_config_mttcs.git',
-              revision: 'v0.22.0',
+              revision: 'v0.24.4',
               keep_local_changes: 'false',
             )
           end
@@ -62,8 +62,8 @@ describe "#{role} role" do
               'version' => '6.9.2',
             },
             'qasync' => {
-              'channel' => 'conda-forge',
-              'version' => '0.28.0',
+              'channel' => 'lsstts',
+              'version' => '0.29.0a1',
             },
             'qt6-charts' => {
               'channel' => 'conda-forge',
@@ -71,35 +71,35 @@ describe "#{role} role" do
             },
             'ts-guitool' => {
               'channel' => 'lsstts',
-              'version' => '0.3.3',
+              'version' => '0.4.0',
             },
             'ts-hexgui' => {
               'channel' => 'lsstts',
-              'version' => '0.5.4',
+              'version' => '0.5.8',
             },
             'ts-hexrotcomm' => {
               'channel' => 'lsstts',
-              'version' => '1.3.7',
+              'version' => '1.3.9',
             },
             'ts-m2com' => {
               'channel' => 'lsstts',
-              'version' => '1.5.15',
+              'version' => '1.6.1',
             },
             'ts-m2gui' => {
               'channel' => 'lsstts',
-              'version' => '1.1.11',
+              'version' => '1.2.4',
             },
             'ts-mtdomecom' => {
               'channel' => 'lsstts',
-              'version' => '0.3.10',
+              'version' => '0.9.0',
             },
             'ts-mtdomegui' => {
               'channel' => 'lsstts',
-              'version' => '0.6.2',
+              'version' => '0.6.10',
             },
             'ts-rotgui' => {
               'channel' => 'lsstts',
-              'version' => '0.5.1',
+              'version' => '0.5.5',
             },
             'ts-salobj' => {
               'channel' => 'lsstts',
@@ -111,7 +111,7 @@ describe "#{role} role" do
             },
             'ts-xml' => {
               'channel' => 'lsstts',
-              'version' => '26.0.0',
+              'version' => '28.1.0',
             },
           }
 

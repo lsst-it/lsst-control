@@ -222,10 +222,30 @@ class CustomDelegate
    
   def shared_connection_pool()
       if ($connection_pool == nil)
+         properties = java.util.Properties.new()
+         input = java.io.FileInputStream.new("/etc/ccs/ccsDbReadSecrets.properties")
+         begin
+             properties.load(input)
+         ensure
+             input.close()
+         end
+
+         node     = properties.getProperty("ccs_db.host")
+         port     = properties.getProperty("ccs_db.port", "3306")
+         database = properties.getProperty("ccs_db.database")
+         username = properties.getProperty("ccs_db.user")
+         password = properties.getProperty("ccs_db.password")
+
+         raise "Missing database node" unless node
+         raise "Missing database name" unless database
+         raise "Missing database username" unless username
+         raise "Missing database password" unless password
+
+
          $connection_pool = com.zaxxer.hikari.HikariDataSource.new()
-         $connection_pool.setJdbcUrl("jdbc:mysql://lsstcam-db.cp.lsst.org:3306/ccsdbprod?serverTimezone=UTC&autoReconnect=true")
-         $connection_pool.setUsername("ccs")
-         $connection_pool.setPassword("ccs23")
+         $connection_pool.setJdbcUrl("jdbc:mysql://#{node}:#{port}/#{database}?serverTimezone=UTC&autoReconnect=true")
+         $connection_pool.setUsername(username)
+         $connection_pool.setPassword(password)
          $connection_pool.setMinimumIdle(1)
          $connection_pool.setMaximumPoolSize(5)
       end

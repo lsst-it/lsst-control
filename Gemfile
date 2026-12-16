@@ -28,6 +28,7 @@ end
 
 gem 'facter', ENV.fetch('FACTER_GEM_VERSION', nil), require: false, groups: [:test]
 gem 'rake', require: false
+gem 'openssl', '< 4.0', require: false
 
 puppetversion = ENV['PUPPET_GEM_VERSION'] || '~> 8.9'
 gem 'puppet', puppetversion, require: false, groups: [:test]

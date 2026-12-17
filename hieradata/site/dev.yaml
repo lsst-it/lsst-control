@@ -54,3 +54,17 @@ profile::core::firewall::firewall:
     ipset: "dev src"  # allow ruka to access node_exporter
     dport: "9100"
     jump: "accept"
+  "102 accept ipmi_exporter":
+    proto: "tcp"
+    state: "NEW"
+    ipset: "antu src"
+    dport: "9290"
+    jump: "accept"
+  "103 accept ipmi_exporter":
+    proto: "tcp"
+    state: "NEW"
+    ipset: "dev src"  # allow ruka/kona to access ipmi_exporter
+    dport: "9290"
+    jump: "accept"
+
+profile::core::hardware::manage_ipmi_exporter: true

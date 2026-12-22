@@ -88,6 +88,39 @@ describe 'foreman.dev.lsst.org', :sitepp do
           gateway: '139.229.144.126',
         )
       end
+
+      it do
+        is_expected.to contain_dhcp__pool('REUNA').with(
+          network: '146.83.158.0',
+          mask: '255.255.255.128',
+          range: ['146.83.158.10 146.83.158.20'],
+          gateway: '146.83.158.1',
+          static_routes: [
+            { 'network' => '34.0.48', 'mask' => '20', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.2', 'mask' => '16', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.4.16', 'mask' => '20', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.4.128', 'mask' => '17', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.20.128', 'mask' => '17', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.63', 'mask' => '16', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.92', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.100', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.104', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.108', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.118.248', 'mask' => '23', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.124', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.176', 'mask' => '16', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.183', 'mask' => '16', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.184', 'mask' => '16', 'gateway' => '146.83.158.1' },
+            { 'network' => '34.186.128', 'mask' => '18', 'gateway' => '146.83.158.1' },
+            { 'network' => '35.212', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '35.220', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '35.235.64', 'mask' => '18', 'gateway' => '146.83.158.1' },
+            { 'network' => '35.236.0', 'mask' => '17', 'gateway' => '146.83.158.1' },
+            { 'network' => '35.240', 'mask' => '14', 'gateway' => '146.83.158.1' },
+            { 'network' => '35.243.0', 'mask' => '21', 'gateway' => '146.83.158.1' },
+          ],
+        )
+      end
     end # on os
   end # on_supported_os
 end # role

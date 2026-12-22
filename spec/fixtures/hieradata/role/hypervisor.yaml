@@ -1,0 +1,4 @@
+---
+profile::core::libvirt_backup::id: "foo"
+profile::core::libvirt_backup::key: "foo"
+profile::core::libvirt_backup::password: "foo"

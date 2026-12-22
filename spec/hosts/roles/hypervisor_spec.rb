@@ -21,6 +21,9 @@ describe "#{role} role" do
 
           it_behaves_like('common', os_facts:, site:)
 
+          it { is_expected.to contain_class('profile::core::libvirt_backup').with_enable(true) }
+          it { is_expected.to contain_restic__repository('chango') }
+
           %w[
             libguestfs
             qemu-guest-agent

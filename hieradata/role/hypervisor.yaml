@@ -4,6 +4,7 @@ classes:
   - "profile::core::common"
   - "profile::core::debugutils"
   - "profile::core::libvirt"
+  - "profile::core::libvirt_backup"
 packages:
   - "libguestfs"
   - "qemu-guest-agent"
@@ -14,6 +15,7 @@ packages:
   - "virt-viewer"
   - "virt-what"
   - "xauth"
+profile::core::libvirt_backup::enable: true
 libvirt::libvirtd_conf:
   access_drivers: '[ "polkit" ]'
 files:

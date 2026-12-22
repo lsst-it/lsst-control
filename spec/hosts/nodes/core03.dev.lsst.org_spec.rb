@@ -27,6 +27,9 @@ describe 'core03.dev.lsst.org', :sitepp do
 
       it { is_expected.to compile.with_all_deps }
 
+      it { is_expected.to contain_class('profile::core::libvirt_backup').with_enable(true) }
+      it { is_expected.to contain_restic__repository('chango') }
+
       it_behaves_like('baremetal',
                       bmc: {
                         lan1: {

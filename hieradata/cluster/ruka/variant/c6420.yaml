@@ -42,3 +42,18 @@ nm::connections:
         id: "2505"
         parent: "ens4f0"
       bridge-port: {}
+  ens4f0.2192:
+    content:
+      connection:
+        id: "ens4f0.2192"
+        uuid: "77e425e8-776e-496f-a94b-b2cae1715a53"
+        type: "vlan"
+        interface-name: "ens4f0.2192"
+        master: "br2192"
+        slave-type: "bridge"
+      ethernet: {}
+      vlan:
+        flags: "1"
+        id: "2192"
+        parent: "ens4f0"
+      bridge-port: {}

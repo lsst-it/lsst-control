@@ -82,7 +82,7 @@ describe 'ruka04.dev.lsst.org', :sitepp do
 
       include_context 'with nm interface'
 
-      it { is_expected.to have_nm__connection_resource_count(10) }
+      it { is_expected.to have_nm__connection_resource_count(12) }
 
       %w[
         eno1
@@ -141,6 +141,22 @@ describe 'ruka04.dev.lsst.org', :sitepp do
         it { expect(nm_keyfile['ipv4']['route2']).to eq('0.0.0.0/0,139.229.153.254') }
         it { expect(nm_keyfile['ipv4']['route2_options']).to eq('table=2505') }
         it { expect(nm_keyfile['ipv4']['routing-rule1']).to eq('priority 100 from 139.229.153.64/26 table 2505') }
+      end
+
+      context 'with enp5s0f1.2192' do
+        let(:interface) { 'enp5s0f1.2192' }
+
+        it_behaves_like 'nm enabled interface'
+        it_behaves_like 'nm vlan interface', id: 2192, parent: 'enp5s0f1'
+        it_behaves_like 'nm bridge slave interface', master: 'br2192'
+      end
+
+      context 'with br2192' do
+        let(:interface) { 'br2192' }
+
+        it_behaves_like 'nm enabled interface'
+        it_behaves_like 'nm no-ip interface'
+        it_behaves_like 'nm bridge interface'
       end
     end # on os
   end # on_supported_os

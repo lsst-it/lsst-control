@@ -48,3 +48,18 @@ nm::connections:
       ipv6:
         method: "disabled"
       proxy: {}
+  br2192:
+    content:
+      connection:
+        id: "br2192"
+        uuid: "b03b6b12-b62d-4ca2-8473-f23ac6eadcfb"
+        type: "bridge"
+        interface-name: "br2192"
+      ethernet: {}
+      bridge:
+        stp: "false"
+      ipv4:
+        method: "disabled"
+      ipv6:
+        method: "disabled"
+      proxy: {}

@@ -1,7 +1,12 @@
 # @summary
 #  This class installs the gphoto2 package
+#
+# @param version
+# gphoto2 package version, or 'installed'
 
-class profile::pi::gphoto2 {
+class profile::pi::gphoto2 (
+  String $version = 'installed'
+) {
   yumrepo { 'gphoto2':
     descr               => 'Copr repo for gphoto2 owned by mareuter',
     baseurl             => 'https://download.copr.fedorainfracloud.org/results/mareuter/gphoto2/rhel-9-$basearch/',
@@ -12,7 +17,7 @@ class profile::pi::gphoto2 {
     target              => '/etc/yum.repo.d/gphoto2.repo',
   }
   -> package { 'gphoto2':
-    ensure => 'installed',
+    ensure => $version,
   }
 
   file { '/usr/bin/gphoto2':
